@@ -5,6 +5,7 @@ enum Store {
   private static let group = "group.com.philipcook.HealthView"
   static let preferences = UserDefaults(suiteName: group)
   static let milesKey = "displayDistanceInMiles"
+  static let showRefreshTimeKey = "showRefreshTime"
 
   // Lock a separate file so atomic replacement cannot invalidate the cross-process lock.
   static func update(_ incoming: Reading? = nil) -> Reading? {

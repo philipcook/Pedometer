@@ -4,6 +4,7 @@ import WidgetKit
 
 struct Dashboard: View {
   @AppStorage(Store.milesKey, store: Store.preferences) private var milesOverride: Bool?
+  @AppStorage(Store.showRefreshTimeKey, store: Store.preferences) private var showRefreshTime = true
   @Environment(\.scenePhase) private var phase
   @Environment(\.layoutDirection) private var direction
   @ScaledMetric(relativeTo: .largeTitle) private var dailySize = 64.0
@@ -67,10 +68,20 @@ struct Dashboard: View {
       )
       .navigationTitle("HealthView").navigationBarTitleDisplayMode(.inline)
       .toolbar {
-        if !isToday { Button("Today") { today() } }
+        ToolbarItem(placement: .topBarLeading) {
+          Menu {
+            Toggle("Show Refresh Time", isOn: $showRefreshTime)
+          } label: {
+            Label("Settings", systemImage: "gearshape")
+          }
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+          if !isToday { Button("Today") { today() } }
+        }
       }
     }
     .tint(.teal)
+    .onChange(of: showRefreshTime) { WidgetCenter.shared.reloadTimelines(ofKind: Store.kind) }
     .onOpenURL { if $0.host == "today" { today() } }
     .onChange(of: selection) {
       report = nil
@@ -167,6 +178,11 @@ struct Dashboard: View {
           status = .setup
           return
         }
+        Task {
+          for type in [Health.steps, Health.distance] {
+            try? await Health.store.enableBackgroundDelivery(for: type, frequency: .immediate)
+          }
+        }
       }
       status = .ready
     }
@@ -204,16 +220,8 @@ struct Dashboard: View {
       }
       .buttonStyle(.plain)
       .accessibilityHint(miles ? "Switch to kilometres" : "Switch to miles")
-      if !total.empty {
-        let showAt = updateLabelDate(for: data.refreshed)
-        TimelineView(.explicit([data.refreshed, showAt])) { context in
-          if context.date >= showAt {
-            Label(
-              "Updated \(data.refreshed.formatted(date:.omitted,time:.shortened))", systemImage: "clock"
-            )
-            .font(.footnote).foregroundStyle(.secondary)
-          }
-        }
+      if showRefreshTime && !total.empty {
+        RefreshTimeLabel(refreshed: data.refreshed).font(.footnote)
       }
       if !total.complete {
         Text(

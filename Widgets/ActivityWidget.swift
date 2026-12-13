@@ -27,17 +27,10 @@ struct Provider: TimelineProvider {
       let now = Date()
       let interval = Calendar.current.dateInterval(of: .day, for: now)!
       let current = Entry(date: now, reading: reading?.period == interval ? reading : nil)
-      var entries = [current]
-      if let reading = current.reading {
-        let showAt = updateLabelDate(for: reading.refreshed)
-        if showAt > now && showAt < interval.end {
-          entries.append(Entry(date: showAt, reading: reading))
-        }
-      }
-      entries.append(Entry(date: interval.end, reading: nil))
+      let reset = Entry(date: interval.end, reading: nil)
       completion(
         Timeline(
-          entries: entries, policy: .after(min(interval.end, now.addingTimeInterval(1200)))
+          entries: [current, reset], policy: .after(min(interval.end, now.addingTimeInterval(1200)))
         ))
     }
   }
@@ -45,6 +38,7 @@ struct Provider: TimelineProvider {
 
 struct ActivityFace: View {
   @AppStorage(Store.milesKey, store: Store.preferences) private var milesOverride: Bool?
+  @AppStorage(Store.showRefreshTimeKey, store: Store.preferences) private var showRefreshTime = true
   @Environment(\.widgetFamily) var family
   let entry: Entry
   var body: some View {
@@ -67,9 +61,8 @@ struct ActivityFace: View {
         }
         metric("Distance", "location.fill", distance, .cyan)
       }
-      if let reading, entry.date >= updateLabelDate(for: reading.refreshed) {
-        Text("Updated \(reading.refreshed.formatted(date:.omitted,time:.shortened))")
-          .font(family == .systemSmall ? .caption : .caption2).foregroundStyle(.secondary)
+      if showRefreshTime, let reading {
+        RefreshTimeLabel(refreshed: reading.refreshed).font(.caption2)
       }
     }
     .font(.headline).lineLimit(1).minimumScaleFactor(0.6)

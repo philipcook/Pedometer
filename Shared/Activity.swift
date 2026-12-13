@@ -88,10 +88,6 @@ struct Day: Identifiable {
   let totals: Totals
 }
 
-func updateLabelDate(for refreshed: Date) -> Date {
-  refreshed.addingTimeInterval(10 * 60)
-}
-
 struct Report {
   let days: [Day]
   let miles: Bool

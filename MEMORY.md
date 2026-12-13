@@ -13,7 +13,8 @@
 ## Product design
 
 Prioritise checking today's activity at a glance. Display large, legible step
-and distance totals with the last refresh time. Exclude goals, charts and
+and distance totals. Show Refresh Time defaults to on and controls the clock
+and time in both the app and widgets regardless of reading age. Exclude goals, charts and
 comparisons from the daily view.
 
 ## Historical views
