@@ -1,0 +1,32 @@
+# HealthView
+
+Build an iOS-only app and widgets for steps and distance recorded in Apple
+Health. Use Apple Fitness as the reference for displayed totals. Read
+[`MEMORY.md`](MEMORY.md) for product decisions and verification gaps before
+changing data queries, date navigation or widgets. Follow the shared guidance
+in `~/Repos/AGENTS.md` and `~/Repos/MEMORY.md`.
+
+## Data and presentation
+
+- Use read-only HealthKit access for the required metrics. Check how Fitness
+  combines overlapping iPhone and Apple Watch records before choosing an
+  aggregation strategy. Avoid double-counting and deriving distance from steps.
+- Share date boundaries, units and rounding rules across the app and widgets.
+  Use calendar intervals for local days, weeks, months and years. Refresh the
+  current period at rollover and after a time zone change.
+- Keep unavailable data distinct from a measured zero. Preserve the measurement
+  period and refresh time so a widget cannot present yesterday's total as today's.
+- Keep personal health values out of logs, fixtures and committed screenshots.
+  Use synthetic data for previews and automated tests.
+
+## Verification
+
+- Development may continue using synthetic data and simulator testing while
+  physical device verification is outstanding. Matching Apple Fitness on a
+  physical iPhone is required before release.
+- Test calendar boundaries, daylight saving changes, leap days, overlapping
+  sources, missing data and stale widget updates. Check that the app opens on
+  today and can browse earlier periods at every supported scale.
+- Compare both metrics with Fitness on a physical iPhone for the same period,
+  units and data freshness. Check the app and widgets separately. Record any
+  discrepancies and distinguish live comparisons from fixture or simulator tests.

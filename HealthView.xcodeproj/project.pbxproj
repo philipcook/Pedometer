@@ -1,0 +1,580 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D4D3E1978FBBF285136D5300 /* Widgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 70B17ABB7E1A91B43E005DEB /* Widgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		72EFF06D6DC2CD9F30CA9FDA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 73FC79CB7F0DF5F242C4AEC9;
+			remoteInfo = HealthView;
+		};
+		A4FD3AB95400B6848FBCCA5C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FA07652CB6A5517C5DFFB407;
+			remoteInfo = Widgets;
+		};
+		D7D31263027BE31B01CC39E3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 73FC79CB7F0DF5F242C4AEC9;
+			remoteInfo = HealthView;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		269605D45C104F12CBCDC8FB /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D4D3E1978FBBF285136D5300 /* Widgets.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		70B17ABB7E1A91B43E005DEB /* Widgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = Widgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		75F48D663538B9431EA60DDA /* UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		843BFABC66D9160DEA05CABA /* HealthView.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = HealthView.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F289966FFB57AB28B22F7907 /* Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		095C799407EF442BDE0AAA55 /* Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		4C43523648EDDE257AC21131 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		92612F6054185B217082E2FE /* Widgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		B127C842B2112B5014146D87 /* UITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		CDA8D022AC640D78120693AC /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		19EB9EF053E5CE3B5830EA5D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4C70664E65E5D42107EECBBB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6095908FFD6EBBB29E61D981 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		96F85E594CCFA780CFC2C118 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		86024CAD1E83101D97359D73 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				843BFABC66D9160DEA05CABA /* HealthView.app */,
+				70B17ABB7E1A91B43E005DEB /* Widgets.appex */,
+				F289966FFB57AB28B22F7907 /* Tests.xctest */,
+				75F48D663538B9431EA60DDA /* UITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FAD58DE7366495DB4650CFEF = {
+			isa = PBXGroup;
+			children = (
+				CDA8D022AC640D78120693AC /* App */,
+				92612F6054185B217082E2FE /* Widgets */,
+				095C799407EF442BDE0AAA55 /* Tests */,
+				B127C842B2112B5014146D87 /* UITests */,
+				4C43523648EDDE257AC21131 /* Shared */,
+				86024CAD1E83101D97359D73 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		73FC79CB7F0DF5F242C4AEC9 /* HealthView */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 972B415D7C6E9363C01361B7 /* Build configuration list for PBXNativeTarget "HealthView" */;
+			buildPhases = (
+				492F78F1A9F0CAA0B4249448 /* Sources */,
+				96F85E594CCFA780CFC2C118 /* Frameworks */,
+				4B67778A8BA2F6343AA431B2 /* Resources */,
+				269605D45C104F12CBCDC8FB /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				99CC9656F489BA7F8B90A1B2 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				4C43523648EDDE257AC21131 /* Shared */,
+				CDA8D022AC640D78120693AC /* App */,
+			);
+			name = HealthView;
+			productName = HealthView;
+			productReference = 843BFABC66D9160DEA05CABA /* HealthView.app */;
+			productType = "com.apple.product-type.application";
+		};
+		90792DE52961C34118F976EB /* Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 95D6F0654479B6915DE42453 /* Build configuration list for PBXNativeTarget "Tests" */;
+			buildPhases = (
+				98753969089306598EFE70D7 /* Sources */,
+				6095908FFD6EBBB29E61D981 /* Frameworks */,
+				FBAF0DB1AFB3ED9052CA6961 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8C4A1C73C2A36B627834F8D5 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				095C799407EF442BDE0AAA55 /* Tests */,
+			);
+			name = Tests;
+			productName = Tests;
+			productReference = F289966FFB57AB28B22F7907 /* Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DA8E89FDB14D2672CA7902B1 /* UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 15DD304F8E0E51CC5FCD9D0E /* Build configuration list for PBXNativeTarget "UITests" */;
+			buildPhases = (
+				4290DD8AECF9B27E13477BC5 /* Sources */,
+				4C70664E65E5D42107EECBBB /* Frameworks */,
+				504C037982855EAAABD2F526 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				896A536BF731650F8078E9DC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B127C842B2112B5014146D87 /* UITests */,
+			);
+			name = UITests;
+			productName = UITests;
+			productReference = 75F48D663538B9431EA60DDA /* UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		FA07652CB6A5517C5DFFB407 /* Widgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 48F10F371099000C173BBF80 /* Build configuration list for PBXNativeTarget "Widgets" */;
+			buildPhases = (
+				E3690267CA6D51AFAE898D2E /* Sources */,
+				19EB9EF053E5CE3B5830EA5D /* Frameworks */,
+				46DC292E9CA1A76FC474E016 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4C43523648EDDE257AC21131 /* Shared */,
+				92612F6054185B217082E2FE /* Widgets */,
+			);
+			name = Widgets;
+			productName = Widgets;
+			productReference = 70B17ABB7E1A91B43E005DEB /* Widgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+			};
+			buildConfigurationList = 011134986548F3458AA3E7E2 /* Build configuration list for PBXProject "HealthView" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = FAD58DE7366495DB4650CFEF;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 86024CAD1E83101D97359D73 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				73FC79CB7F0DF5F242C4AEC9 /* HealthView */,
+				FA07652CB6A5517C5DFFB407 /* Widgets */,
+				90792DE52961C34118F976EB /* Tests */,
+				DA8E89FDB14D2672CA7902B1 /* UITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		46DC292E9CA1A76FC474E016 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4B67778A8BA2F6343AA431B2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		504C037982855EAAABD2F526 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FBAF0DB1AFB3ED9052CA6961 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4290DD8AECF9B27E13477BC5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		492F78F1A9F0CAA0B4249448 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98753969089306598EFE70D7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3690267CA6D51AFAE898D2E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		896A536BF731650F8078E9DC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 73FC79CB7F0DF5F242C4AEC9 /* HealthView */;
+			targetProxy = 72EFF06D6DC2CD9F30CA9FDA /* PBXContainerItemProxy */;
+		};
+		8C4A1C73C2A36B627834F8D5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 73FC79CB7F0DF5F242C4AEC9 /* HealthView */;
+			targetProxy = D7D31263027BE31B01CC39E3 /* PBXContainerItemProxy */;
+		};
+		99CC9656F489BA7F8B90A1B2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FA07652CB6A5517C5DFFB407 /* Widgets */;
+			targetProxy = A4FD3AB95400B6848FBCCA5C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		35F5A26CAAFF17ECE28D4419 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/HealthView.entitlements;
+				DEVELOPMENT_TEAM = Z5Z9ARHDZE;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/HealthView.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HealthView;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "HealthView reads your steps and walking and running distance to show totals in the app and widgets.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.philipcook.HealthView;
+				PRODUCT_NAME = HealthView;
+			};
+			name = Release;
+		};
+		3D761E71EC52DDDAC244157F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/HealthView.entitlements;
+				DEVELOPMENT_TEAM = Z5Z9ARHDZE;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Widgets.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HealthView;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "HealthView reads your steps and walking and running distance to show totals in the app and widgets.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.philipcook.HealthView.Widgets;
+				PRODUCT_NAME = Widgets;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		42B1071FC009BEA4CE69FE5D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.philipcook.HealthView.Tests;
+				PRODUCT_NAME = Tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HealthView.app/HealthView";
+			};
+			name = Debug;
+		};
+		65B3AC8EA2A2414E5BCCCF13 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.philipcook.HealthView.UITests;
+				PRODUCT_NAME = UITests;
+				TEST_TARGET_NAME = HealthView;
+			};
+			name = Debug;
+		};
+		842418BF06AFB552B282F558 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/HealthView.entitlements;
+				DEVELOPMENT_TEAM = Z5Z9ARHDZE;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Widgets.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HealthView;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "HealthView reads your steps and walking and running distance to show totals in the app and widgets.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.philipcook.HealthView.Widgets;
+				PRODUCT_NAME = Widgets;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		940ED4D8E5812590350ECEF2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.philipcook.HealthView.Tests;
+				PRODUCT_NAME = Tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HealthView.app/HealthView";
+			};
+			name = Release;
+		};
+		A603905470E2A5B8C13E96B5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B2A3943921BF63D9FE76753F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.philipcook.HealthView.UITests;
+				PRODUCT_NAME = UITests;
+				TEST_TARGET_NAME = HealthView;
+			};
+			name = Release;
+		};
+		B8E7B465DF7C5979DC731D06 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C80EA7E5B9716053F0646EFD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/HealthView.entitlements;
+				DEVELOPMENT_TEAM = Z5Z9ARHDZE;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/HealthView.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HealthView;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "HealthView reads your steps and walking and running distance to show totals in the app and widgets.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.philipcook.HealthView;
+				PRODUCT_NAME = HealthView;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		011134986548F3458AA3E7E2 /* Build configuration list for PBXProject "HealthView" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A603905470E2A5B8C13E96B5 /* Debug */,
+				B8E7B465DF7C5979DC731D06 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		15DD304F8E0E51CC5FCD9D0E /* Build configuration list for PBXNativeTarget "UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				65B3AC8EA2A2414E5BCCCF13 /* Debug */,
+				B2A3943921BF63D9FE76753F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		48F10F371099000C173BBF80 /* Build configuration list for PBXNativeTarget "Widgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				842418BF06AFB552B282F558 /* Debug */,
+				3D761E71EC52DDDAC244157F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		95D6F0654479B6915DE42453 /* Build configuration list for PBXNativeTarget "Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				42B1071FC009BEA4CE69FE5D /* Debug */,
+				940ED4D8E5812590350ECEF2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		972B415D7C6E9363C01361B7 /* Build configuration list for PBXNativeTarget "HealthView" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C80EA7E5B9716053F0646EFD /* Debug */,
+				35F5A26CAAFF17ECE28D4419 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
