@@ -28,6 +28,20 @@ struct Selection: Hashable {
     calendar.dateInterval(of: scale.component, for: date)!
   }
 
+  func hourIntervals(calendar: Calendar, through end: Date) -> [DateInterval] {
+    let period = interval(calendar)
+    let limit = min(period.end, end)
+    guard let firstHour = calendar.dateInterval(of: .hour, for: period.start) else { return [] }
+    var hour = firstHour
+    var intervals = [DateInterval]()
+    while hour.start < limit {
+      intervals.append(hour)
+      guard let next = calendar.dateInterval(of: .hour, for: hour.end) else { break }
+      hour = next
+    }
+    return intervals
+  }
+
   mutating func move(_ delta: Int, calendar: Calendar, now: Date) {
     guard let next = calendar.date(byAdding: scale.component, value: delta, to: date),
       next < calendar.dateInterval(of: scale.component, for: now)!.end
@@ -92,8 +106,14 @@ struct Day: Identifiable {
   let totals: Totals
 }
 
+struct Hour: Identifiable {
+  let id: Date
+  let totals: Totals
+}
+
 struct Report {
   let days: [Day]
+  var hours: [Hour] = []
   let miles: Bool
   let refreshed: Date
   var totals: Totals { Totals.combine(days.map(\.totals)) }
@@ -108,10 +128,16 @@ struct Report {
   }
 
   func stepRanks(_ scale: Scale, calendar: Calendar) -> [Date: Int] {
-    let ranked = rows(scale, calendar: calendar)
-      .compactMap { row -> (Date, Double)? in
-        guard let steps = row.totals.steps else { return nil }
-        return (row.id, steps)
+    Self.topSteps(rows(scale, calendar: calendar).map { ($0.id, $0.totals) })
+  }
+
+  var hourStepRanks: [Date: Int] { Self.topSteps(hours.map { ($0.id, $0.totals) }) }
+
+  private static func topSteps(_ rows: [(Date, Totals)]) -> [Date: Int] {
+    let ranked = rows
+      .compactMap { id, totals -> (Date, Double)? in
+        guard let steps = totals.steps else { return nil }
+        return (id, steps)
       }
       .sorted {
         if $0.1 != $1.1 { return $0.1 > $1.1 }

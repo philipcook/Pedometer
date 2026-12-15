@@ -25,6 +25,29 @@ final class ActivityTests: XCTestCase {
     }
   }
 
+  func testHourlyQueriesUseMergedCumulativeBuckets() {
+    let range = Selection(date(2026, 3, 29)).interval(cal)
+    for type in [Health.steps, Health.distance] {
+      let query = Health.hourlyQuery(type, range: range)
+      XCTAssertEqual(query.options, .cumulativeSum)
+      XCTAssertFalse(query.options.contains(.separateBySource))
+      XCTAssertEqual(query.anchorDate, range.start)
+      XCTAssertEqual(query.intervalComponents.hour, 1)
+    }
+  }
+
+  func testHourIntervalsFollowDaylightSavingTransitionsAndCurrentTime() {
+    let spring = Selection(date(2026, 3, 29))
+    let autumn = Selection(date(2026, 10, 25))
+    XCTAssertEqual(spring.hourIntervals(calendar: cal, through: date(2026, 3, 30)).count, 23)
+    XCTAssertEqual(autumn.hourIntervals(calendar: cal, through: date(2026, 10, 26)).count, 25)
+
+    let partial = spring.hourIntervals(
+      calendar: cal, through: cal.date(from: DateComponents(year: 2026, month: 3, day: 29, hour: 5))!)
+    XCTAssertEqual(partial.count, 4)
+    XCTAssertEqual(partial.first?.start, spring.interval(cal).start)
+  }
+
   func testDaysFollowLocalMidnight() {
     XCTAssertEqual(Selection(date(2026, 3, 29)).interval(cal).duration, 23 * 3600)
     XCTAssertEqual(Selection(date(2026, 10, 25)).interval(cal).duration, 25 * 3600)

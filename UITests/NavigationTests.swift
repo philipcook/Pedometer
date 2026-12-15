@@ -7,6 +7,8 @@ final class NavigationTests: XCTestCase {
     app.launchArguments = ["-synthetic", "-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
     app.launch()
     XCTAssertTrue(app.staticTexts["Today"].waitForExistence(timeout: 10))
+    let hourlyRows = app.descendants(matching: .any).matching(identifier: "hourlyDetailRow")
+    XCTAssertTrue(hourlyRows.firstMatch.waitForExistence(timeout: 10))
     let next = app.buttons["Next period"]
     XCTAssertFalse(next.isEnabled)
     for scale in ["Day", "Week", "Month", "Year"] {
