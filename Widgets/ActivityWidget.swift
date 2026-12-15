@@ -69,11 +69,8 @@ struct ActivityFace: View {
     .frame(maxWidth: .infinity, alignment: .leading)
     .privacySensitive()
     .widgetURL(URL(string: "healthview://today"))
-    .containerBackground(for: .widget) { Color(white: 0.075) }
-    .environment(\.colorScheme, family == .accessoryRectangular ? colorScheme : .dark)
+    .containerBackground(for: .widget) { Color(uiColor: .secondarySystemBackground) }
   }
-  @Environment(\.colorScheme) var colorScheme
-
   func metric(_ label: LocalizedStringKey, _ icon: String, _ value: String, _ color: Color)
     -> some View
   {
