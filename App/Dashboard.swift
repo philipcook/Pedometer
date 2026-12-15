@@ -66,7 +66,7 @@ struct Dashboard: View {
           move((d.width < 0) == (direction == .leftToRight) ? 1 : -1)
         }
       )
-      .navigationTitle("Footnote").navigationBarTitleDisplayMode(.inline)
+      .navigationTitle("Footnotes").navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
           Menu {
@@ -141,7 +141,7 @@ struct Dashboard: View {
       Label("Connect Apple Health", systemImage: "heart.text.square.fill")
     } description: {
       Text(
-        "Allow read access to steps and walking and running distance. Footnote keeps these readings on your iPhone."
+        "Allow read access to steps and walking and running distance. Footnotes keeps these readings on your iPhone."
       )
     } actions: {
       Button("Continue") {
