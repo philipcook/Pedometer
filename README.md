@@ -1,6 +1,6 @@
-# HealthView
+# Footnote
 
-Open `HealthView.xcodeproj` and select the shared HealthView scheme. The app targets iPhone on iOS 17 or later. Run the scheme on a simulator with the Debug launch argument `-synthetic` for a sample dashboard without Health access. The sample path skips the shared store and is excluded from device and Release builds.
+Open `HealthView.xcodeproj` and select the shared HealthView scheme to build Footnote. The app targets iPhone on iOS 17 or later. Run the scheme on a simulator with the Debug launch argument `-synthetic` for a sample dashboard without Health access. The sample path skips the shared store and is excluded from device and Release builds.
 
 For device installation, the app and Widgets extension need HealthKit and the same registered App Group. The project uses provisional identifiers under `com.philipcook.HealthView` and no signing team. If changing the group, update both Config/HealthView.entitlements and Shared/Store.swift.
 
