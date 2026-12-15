@@ -188,10 +188,13 @@ struct Dashboard: View {
     }
     let result: Report
     if isToday {
-      let reading = await Health.today()
+      async let reading = Health.today()
+      async let hours = Health.hourly(requested, calendar: calendar)
+      let (todayReading, hourly) = await (reading, hours)
       result = Report(
-        days: [Day(id: currentDay, totals: reading?.totals ?? Totals())],
-        miles: reading?.miles ?? false, refreshed: reading?.refreshed ?? Date())
+        days: [Day(id: currentDay, totals: todayReading?.totals ?? Totals())],
+        hours: hourly, miles: todayReading?.miles ?? false,
+        refreshed: todayReading?.refreshed ?? Date())
     } else {
       result = await Health.report(requested, calendar: calendar)
     }
@@ -229,7 +232,30 @@ struct Dashboard: View {
         )
         .font(.footnote).foregroundStyle(.secondary)
       }
-      if !daily {
+      if daily {
+        let hourRanks = data.hourStepRanks
+        LazyVStack(spacing: 0) {
+          ForEach(data.hours) { hour in
+            HStack {
+              HStack(spacing: 7) {
+                Text(hourLabel(hour.id, hours: data.hours))
+                if let rank = hourRanks[hour.id] {
+                  Image(systemName: "trophy.fill")
+                    .foregroundStyle(trophyColor(rank))
+                    .accessibilityLabel("Step ranking \(rank)")
+                }
+              }
+              .frame(maxWidth: .infinity, alignment: .leading)
+              Text(hour.totals.stepText).accessibilityLabel("Steps \(hour.totals.stepText)")
+              Text(hour.totals.distance(miles)).frame(maxWidth: .infinity, alignment: .trailing)
+            }
+            .font(.subheadline.monospacedDigit()).padding(.vertical, 14)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("hourlyDetailRow")
+            Divider()
+          }
+        }.padding(.horizontal, 16).background(.background, in: RoundedRectangle(cornerRadius: 22))
+      } else {
         let rows = data.rows(selection.scale, calendar: .current)
         let stepRanks = data.stepRanks(selection.scale, calendar: .current)
         LazyVStack(spacing: 0) {
@@ -275,6 +301,15 @@ struct Dashboard: View {
     case 2: Color(red: 0.62, green: 0.65, blue: 0.68)
     default: Color(red: 0.72, green: 0.43, blue: 0.20)
     }
+  }
+
+  private func hourLabel(_ date: Date, hours: [Hour]) -> String {
+    let label = date.formatted(date: .omitted, time: .shortened)
+    let matching = hours.filter { $0.id.formatted(date: .omitted, time: .shortened) == label }
+    guard matching.count > 1,
+      let occurrence = matching.firstIndex(where: { $0.id == date })
+    else { return label }
+    return "\(label) (\(occurrence + 1))"
   }
 
   private func metric(
