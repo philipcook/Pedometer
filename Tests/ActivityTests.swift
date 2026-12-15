@@ -48,6 +48,18 @@ final class ActivityTests: XCTestCase {
     for _ in 0..<5 { s.move(1, calendar: cal, now: date(2028, 12, 1)) }
     XCTAssertEqual(s.date, date(2028, 2, 29))
   }
+  func testDetailRowsJumpToAppropriateScale() {
+    let row = date(2026, 7, 14)
+    XCTAssertEqual(
+      Selection(date(2026, 7, 10), scale: .week).detailSelection(for: row),
+      Selection(row, scale: .day))
+    XCTAssertEqual(
+      Selection(date(2026, 7, 1), scale: .month).detailSelection(for: row),
+      Selection(row, scale: .day))
+    XCTAssertEqual(
+      Selection(date(2026, 7, 1), scale: .year).detailSelection(for: row),
+      Selection(row, scale: .month))
+  }
   func testMissingAndZero() {
     let samples = [Totals(), Totals(steps: 0), Totals(steps: 4, metres: 21)]
     XCTAssertEqual(Totals.combine(samples, average: true), Totals(steps: 2, metres: 21))

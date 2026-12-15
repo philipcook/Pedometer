@@ -66,7 +66,7 @@ struct Dashboard: View {
           move((d.width < 0) == (direction == .leftToRight) ? 1 : -1)
         }
       )
-      .navigationTitle("HealthView").navigationBarTitleDisplayMode(.inline)
+      .navigationTitle("Footnote").navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
           Menu {
@@ -141,7 +141,7 @@ struct Dashboard: View {
       Label("Connect Apple Health", systemImage: "heart.text.square.fill")
     } description: {
       Text(
-        "Allow read access to steps and walking and running distance. HealthView keeps these readings on your iPhone."
+        "Allow read access to steps and walking and running distance. Footnote keeps these readings on your iPhone."
       )
     } actions: {
       Button("Continue") {
@@ -234,25 +234,35 @@ struct Dashboard: View {
         let stepRanks = data.stepRanks(selection.scale, calendar: .current)
         LazyVStack(spacing: 0) {
           ForEach(rows) { row in
-            HStack {
-              HStack(spacing: 7) {
-                Text(
-                  row.id.formatted(
-                    selection.scale == .year
-                      ? .dateTime.month(.wide) : .dateTime.weekday().day().month())
-                )
-                if let rank = stepRanks[row.id] {
-                  Image(systemName: "trophy.fill")
-                    .foregroundStyle(trophyColor(rank))
-                    .accessibilityLabel("Step ranking \(rank)")
+            Button {
+              selection = selection.detailSelection(for: row.id)
+            } label: {
+              VStack(spacing: 0) {
+                HStack {
+                  HStack(spacing: 7) {
+                    Text(
+                      row.id.formatted(
+                        selection.scale == .year
+                          ? .dateTime.month(.wide) : .dateTime.weekday().day().month())
+                    )
+                    if let rank = stepRanks[row.id] {
+                      Image(systemName: "trophy.fill")
+                        .foregroundStyle(trophyColor(rank))
+                        .accessibilityLabel("Step ranking \(rank)")
+                    }
+                  }
+                  .frame(maxWidth: .infinity, alignment: .leading)
+                  Text(row.totals.stepText).accessibilityLabel("Steps \(row.totals.stepText)")
+                  Text(row.totals.distance(miles)).frame(maxWidth: .infinity, alignment: .trailing)
                 }
+                .font(.subheadline.monospacedDigit()).padding(.vertical, 14)
+                .accessibilityElement(children: .combine)
+                Divider()
               }
-              .frame(maxWidth: .infinity, alignment: .leading)
-              Text(row.totals.stepText).accessibilityLabel("Steps \(row.totals.stepText)")
-              Text(row.totals.distance(miles)).frame(maxWidth: .infinity, alignment: .trailing)
-            }.font(.subheadline.monospacedDigit()).padding(.vertical, 14)
-              .accessibilityElement(children: .combine)
-            Divider()
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("detailRow")
+            .accessibilityHint(selection.scale == .year ? "Open Month view" : "Open Day view")
           }
         }.padding(.horizontal, 16).background(.background, in: RoundedRectangle(cornerRadius: 22))
       }

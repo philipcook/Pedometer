@@ -26,4 +26,26 @@ final class NavigationTests: XCTestCase {
     app.swipeLeft()
     XCTAssertFalse(next.isEnabled)
   }
+
+  @MainActor func testDetailRowJump() {
+    continueAfterFailure = false
+    let app = XCUIApplication()
+    app.launchArguments = ["-synthetic", "-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
+    app.launch()
+    XCTAssertTrue(app.staticTexts["Today"].waitForExistence(timeout: 10))
+
+    app.segmentedControls.buttons["Month"].tap()
+    let monthTitle = app.staticTexts["periodTitle"].label
+    let monthRow = app.buttons.matching(identifier: "detailRow").firstMatch
+    XCTAssertTrue(monthRow.waitForExistence(timeout: 10))
+    monthRow.tap()
+    XCTAssertTrue(app.segmentedControls.buttons["Day"].isSelected)
+    XCTAssertNotEqual(app.staticTexts["periodTitle"].label, monthTitle)
+
+    app.segmentedControls.buttons["Year"].tap()
+    let yearRow = app.buttons.matching(identifier: "detailRow").firstMatch
+    XCTAssertTrue(yearRow.waitForExistence(timeout: 10))
+    yearRow.tap()
+    XCTAssertTrue(app.segmentedControls.buttons["Month"].isSelected)
+  }
 }

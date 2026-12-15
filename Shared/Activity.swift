@@ -56,6 +56,10 @@ struct Selection: Hashable {
     case .year: return date.formatted(.dateTime.year())
     }
   }
+
+  func detailSelection(for rowDate: Date) -> Selection {
+    Selection(rowDate, scale: scale == .year ? .month : .day)
+  }
 }
 
 struct Totals: Codable, Equatable {
