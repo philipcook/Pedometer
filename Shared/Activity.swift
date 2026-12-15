@@ -102,6 +102,21 @@ struct Report {
       Day(id: $0, totals: Totals.combine(months[$0]!.map(\.totals)))
     }
   }
+
+  func stepRanks(_ scale: Scale, calendar: Calendar) -> [Date: Int] {
+    let ranked = rows(scale, calendar: calendar)
+      .compactMap { row -> (Date, Double)? in
+        guard let steps = row.totals.steps else { return nil }
+        return (row.id, steps)
+      }
+      .sorted {
+        if $0.1 != $1.1 { return $0.1 > $1.1 }
+        return $0.0 < $1.0
+      }
+    return Dictionary(uniqueKeysWithValues: ranked.prefix(3).enumerated().map {
+      ($0.element.0, $0.offset + 1)
+    })
+  }
 }
 
 struct Reading: Codable, Equatable {

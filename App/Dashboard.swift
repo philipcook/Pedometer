@@ -231,14 +231,22 @@ struct Dashboard: View {
       }
       if !daily {
         let rows = data.rows(selection.scale, calendar: .current)
+        let stepRanks = data.stepRanks(selection.scale, calendar: .current)
         LazyVStack(spacing: 0) {
           ForEach(rows) { row in
             HStack {
-              Text(
-                row.id.formatted(
-                  selection.scale == .year
-                    ? .dateTime.month(.wide) : .dateTime.weekday().day().month())
-              )
+              HStack(spacing: 7) {
+                Text(
+                  row.id.formatted(
+                    selection.scale == .year
+                      ? .dateTime.month(.wide) : .dateTime.weekday().day().month())
+                )
+                if let rank = stepRanks[row.id] {
+                  Image(systemName: "trophy.fill")
+                    .foregroundStyle(trophyColor(rank))
+                    .accessibilityLabel("Step ranking \(rank)")
+                }
+              }
               .frame(maxWidth: .infinity, alignment: .leading)
               Text(row.totals.stepText).accessibilityLabel("Steps \(row.totals.stepText)")
               Text(row.totals.distance(miles)).frame(maxWidth: .infinity, alignment: .trailing)
@@ -248,6 +256,14 @@ struct Dashboard: View {
           }
         }.padding(.horizontal, 16).background(.background, in: RoundedRectangle(cornerRadius: 22))
       }
+    }
+  }
+
+  private func trophyColor(_ rank: Int) -> Color {
+    switch rank {
+    case 1: Color(red: 0.83, green: 0.66, blue: 0.18)
+    case 2: Color(red: 0.62, green: 0.65, blue: 0.68)
+    default: Color(red: 0.72, green: 0.43, blue: 0.20)
     }
   }
 

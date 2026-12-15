@@ -67,6 +67,23 @@ final class ActivityTests: XCTestCase {
     XCTAssertEqual(report.rows(.year, calendar: cal).map { $0.totals.steps }, [3, 6])
     XCTAssertEqual(report.average.steps, 3)
   }
+  func testStepRanksTopThreePeriodsAndExcludesMissingValues() {
+    let report = Report(
+      days: [
+        Day(id: date(2026, 12, 2), totals: Totals(steps: 12542)),
+        Day(id: date(2026, 12, 3), totals: Totals(steps: 8950)),
+        Day(id: date(2026, 12, 4), totals: Totals(steps: 12455)),
+        Day(id: date(2026, 12, 5), totals: Totals(steps: 16915)),
+        Day(id: date(2026, 12, 7), totals: Totals(steps: 17208)),
+        Day(id: date(2026, 12, 9), totals: Totals(steps: 20066)),
+        Day(id: date(2026, 12, 10), totals: Totals()),
+      ], miles: false, refreshed: Date())
+    let ranks = report.stepRanks(.month, calendar: cal)
+    XCTAssertEqual(ranks[date(2026, 12, 9)], 1)
+    XCTAssertEqual(ranks[date(2026, 12, 7)], 2)
+    XCTAssertEqual(ranks[date(2026, 12, 5)], 3)
+    XCTAssertNil(ranks[date(2026, 12, 10)])
+  }
   func testWidgetOrderingAndRollover() {
     let period = Selection(date(2026, 3, 29)).interval(cal)
     func reading(_ time: Double, _ steps: Double?, _ metres: Double?) -> Reading {
