@@ -3,8 +3,8 @@
 Build an iOS-only app and widgets for steps and distance recorded in Apple
 Health. Use Apple Fitness as the reference for displayed totals. Read
 [`MEMORY.md`](MEMORY.md) for product decisions and verification gaps before
-changing data queries, date navigation or widgets. Follow the shared guidance
-in `~/Repos/AGENTS.md` and `~/Repos/MEMORY.md`.
+changing data queries, date navigation or widgets. Before project work, check
+`~/Repos/AGENTS.md` and `~/Repos/MEMORY.md` for general instructions.
 
 ## Data and presentation
 
