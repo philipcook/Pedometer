@@ -47,8 +47,12 @@ struct ActivityFace: View {
     let distance = reading.map { $0.totals.distance(milesOverride ?? $0.miles) } ?? "—"
     VStack(alignment: .leading, spacing: 3) {
       if family == .accessoryRectangular {
-        Label(steps, systemImage: "shoeprints.fill").accessibilityLabel("Steps \(steps)")
-        Label(distance, systemImage: "location.fill").accessibilityLabel("Distance \(distance)")
+        Label(steps, systemImage: "shoeprints.fill").accessibilityLabel(
+          Text("Steps \(steps)", bundle: .main)
+        )
+        Label(distance, systemImage: "location.fill").accessibilityLabel(
+          Text("Distance \(distance)", bundle: .main)
+        )
       } else if family == .systemMedium {
         HStack(spacing: 14) {
           metric("Steps", "shoeprints.fill", steps, .mint)

@@ -1,0 +1,117 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "A dash means no reading is available. Check Health access in Settings if you expected data." : {
+      "comment" : "Explains that unavailable readings are shown as a dash."
+    },
+    "Allow read access to steps and walking and running distance. Footnotes keeps these readings on your iPhone." : {
+      "comment" : "HealthKit authorization explanation."
+    },
+    "Apple Health is unavailable on this device." : {
+      "comment" : "HealthKit availability error."
+    },
+    "Checking the data…" : {
+      "comment" : "Friendly progress message while preparing an activity summary."
+    },
+    "Connect Apple Health" : {
+      "comment" : "HealthKit setup title."
+    },
+    "Chronological" : {
+      "comment" : "Sort detail rows from earliest to latest."
+    },
+    "Continue" : {
+      "comment" : "HealthKit authorization button."
+    },
+    "Counting your steps…" : {
+      "comment" : "Friendly progress message while preparing an activity summary."
+    },
+    "Daily average %@" : {
+      "comment" : "Daily average label with a formatted metric value."
+    },
+    "Day" : {
+      "comment" : "Day period scale."
+    },
+    "Distance" : {
+      "comment" : "Walking and running distance metric."
+    },
+    "Distance %@" : {
+      "comment" : "Distance accessibility label."
+    },
+    "Footnotes" : {
+      "comment" : "App name."
+    },
+    "Health unavailable" : {
+      "comment" : "HealthKit unavailable title."
+    },
+    "Hide Empty Hours" : {
+      "comment" : "Setting to hide hourly rows without activity."
+    },
+    "Looking over the stats…" : {
+      "comment" : "Friendly progress message while preparing an activity summary."
+    },
+    "Month" : {
+      "comment" : "Month period scale."
+    },
+    "Next period" : {
+      "comment" : "Accessibility label for next navigation arrow."
+    },
+    "Open Day view" : {
+      "comment" : "Accessibility hint for opening a day from a period row."
+    },
+    "Open Month view" : {
+      "comment" : "Accessibility hint for opening a month from a year row."
+    },
+    "Period" : {
+      "comment" : "Period scale picker label."
+    },
+    "Previous period" : {
+      "comment" : "Accessibility label for previous navigation arrow."
+    },
+    "Refreshed at %@" : {
+      "comment" : "Refresh time accessibility label."
+    },
+    "See today’s activity at a glance." : {
+      "comment" : "Widget description."
+    },
+    "Settings" : {
+      "comment" : "Settings menu label."
+    },
+    "Show Refresh Time" : {
+      "comment" : "Toggle label for refresh time."
+    },
+    "Sort details" : {
+      "comment" : "Menu for ordering activity detail rows."
+    },
+    "Step ranking %lld" : {
+      "comment" : "Accessibility label for a step ranking."
+    },
+    "Steps" : {
+      "comment" : "Step count metric."
+    },
+    "Steps %@" : {
+      "comment" : "Step count accessibility label."
+    },
+    "Steps: highest first" : {
+      "comment" : "Sort detail rows by descending step count."
+    },
+    "Steps and distance" : {
+      "comment" : "Widget configuration display name."
+    },
+    "Switch to kilometres" : {
+      "comment" : "Accessibility hint for switching distance to kilometres."
+    },
+    "Switch to miles" : {
+      "comment" : "Accessibility hint for switching distance to miles."
+    },
+    "Today" : {
+      "comment" : "Label for the current day."
+    },
+    "Week" : {
+      "comment" : "Week period scale."
+    },
+    "Year" : {
+      "comment" : "Year period scale."
+    }
+  },
+  "version" : "1.0"
+}

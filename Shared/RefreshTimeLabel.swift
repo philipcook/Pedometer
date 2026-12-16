@@ -8,6 +8,6 @@ struct RefreshTimeLabel: View {
     Label(time, systemImage: "clock")
       .labelStyle(.titleAndIcon)
       .foregroundStyle(.secondary)
-      .accessibilityLabel("Refreshed at \(time)")
+      .accessibilityLabel(Text("Refreshed at \(time)", bundle: .main))
   }
 }

@@ -14,8 +14,19 @@
 
 Prioritise checking today's activity at a glance. Display large, legible step
 and distance totals. Show Refresh Time defaults to on and controls the clock
-and time in both the app and widgets regardless of reading age. Exclude goals, charts and
-comparisons from the daily view.
+and time in both the app and widgets regardless of reading age. Exclude goals
+and charts from the daily view.
+
+The app and widgets require iOS 26 or later. The app places an on-device AI
+summary between the metric cards and the detail list. Summaries should offer
+friendly, grounded comparisons without discussing missing data or incomplete
+periods. Day and week summaries use weekdays or period descriptions, not full
+dates, and discuss steps and distance without separating walking from running.
+Summary text uses a serif font in a light grey rounded card. Users can turn
+summaries off; cached summaries are stored locally with file protection.
+Foundation Models requires a compatible device and an available
+model; show an unavailable state otherwise. Generated summaries are not
+guaranteed to be accurate.
 
 ## Historical views
 
@@ -27,8 +38,8 @@ Match Apple Fitness's average calculation once verified.
 
 Use a single screen with a Day, Week, Month and Year selector. Support swipes
 and arrows. Preserve the selected date when switching periods and restore the
-original day after shorter months or non-leap years. Provide a Today button
-to return to the current day.
+original day after shorter months or non-leap years. The Today toolbar button
+has been removed; widget links still open today.
 
 ## Widgets
 

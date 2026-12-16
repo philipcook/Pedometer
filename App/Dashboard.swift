@@ -5,29 +5,59 @@ import WidgetKit
 struct Dashboard: View {
   @AppStorage(Store.milesKey, store: Store.preferences) private var milesOverride: Bool?
   @AppStorage(Store.showRefreshTimeKey, store: Store.preferences) private var showRefreshTime = true
+  @AppStorage("hideEmptyHours") private var hideEmptyHours = false
+  @AppStorage("showActivitySummary") private var showActivitySummary = true
   @Environment(\.scenePhase) private var phase
   @Environment(\.layoutDirection) private var direction
-  @ScaledMetric(relativeTo: .largeTitle) private var dailySize = 64.0
-  @ScaledMetric(relativeTo: .title) private var summarySize = 44.0
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+  @ScaledMetric(relativeTo: .title) private var metricSize = 32.0
   @State private var selection = Selection(Date())
   @State private var report: Report?
+  @State private var detailSort: DetailSort = .chronological
+  @State private var orderedHours: [Hour] = []
+  @State private var orderedRows: [Day] = []
   @State private var generation = 0
   @State private var currentDay = Calendar.current.startOfDay(for: Date())
   @State private var status: Access = .checking
   @State private var authorizing = false
+  @State private var prototypeUnlocked = false
+  @State private var pendingSelection: Selection?
+  @State private var showUnlock = false
   private enum Access { case checking, setup, ready, unavailable }
+
+  private var purchasePrototype: Bool {
+    #if DEBUG
+      ProcessInfo.processInfo.arguments.contains("-purchase-poc")
+    #else
+      false
+    #endif
+  }
 
   private var isToday: Bool {
     selection.scale == .day && Calendar.current.isDateInToday(selection.date)
   }
   private var canAdvance: Bool { selection.interval(.current).end <= Date() }
+  private var scaleSelection: Binding<Scale> {
+    Binding {
+      selection.scale
+    } set: { scale in
+      var next = selection
+      next.scale = scale
+      select(next)
+    }
+  }
 
   var body: some View {
     NavigationStack {
       VStack(spacing: 18) {
-        Picker("Period", selection: $selection.scale) {
+        Picker("Period", selection: scaleSelection) {
           ForEach(Scale.allCases, id: \.self) { scale in
-            Text(LocalizedStringKey(scale.rawValue)).tag(scale)
+            let locked = purchasePrototype && !prototypeUnlocked
+              && (scale == .month || scale == .year)
+            (Text(scale.localizedTitle)
+              + (locked ? Text(" ") + Text(Image(systemName: "lock.fill")) : Text("")))
+            .accessibilityLabel(scale.localizedTitle)
+            .tag(scale)
           }
         }.pickerStyle(.segmented)
         HStack {
@@ -71,22 +101,44 @@ struct Dashboard: View {
         ToolbarItem(placement: .topBarLeading) {
           Menu {
             Toggle("Show Refresh Time", isOn: $showRefreshTime)
+            Toggle("Hide Empty Hours", isOn: $hideEmptyHours)
+            Toggle("Show Activity Summary", isOn: $showActivitySummary)
           } label: {
             Label("Settings", systemImage: "gearshape")
           }
         }
         ToolbarItem(placement: .topBarTrailing) {
-          if !isToday { Button("Today") { today() } }
+          Menu {
+            Picker("Sort details", selection: $detailSort) {
+              Text("Chronological").tag(DetailSort.chronological)
+              Text("Steps: highest first").tag(DetailSort.steps)
+            }
+            .pickerStyle(.inline)
+          } label: {
+            Label("Sort details", systemImage: "arrow.up.arrow.down")
+          }
         }
       }
     }
     .tint(.teal)
+    .sheet(isPresented: $showUnlock, onDismiss: { pendingSelection = nil }) {
+      unlockSheet
+    }
     .onChange(of: showRefreshTime) { WidgetCenter.shared.reloadTimelines(ofKind: Store.kind) }
+    .onChange(of: showActivitySummary) {
+      if !showActivitySummary {
+        Task { await ActivitySummaryService.shared.cancelAll() }
+      }
+    }
     .onOpenURL { if $0.host == "today" { today() } }
     .onChange(of: selection) {
       report = nil
+      orderedHours = []
+      orderedRows = []
       generation += 1
     }
+    .onChange(of: detailSort) { updateDetailRows() }
+    .onChange(of: hideEmptyHours) { updateDetailRows() }
     .onChange(of: phase) { if phase == .active { refreshClock() } }
     .onReceive(
       NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)
@@ -124,7 +176,73 @@ struct Dashboard: View {
   }
 
   private func today() { selection = Selection(Date()) }
-  private func move(_ delta: Int) { selection.move(delta, calendar: .current, now: Date()) }
+  private func move(_ delta: Int) {
+    var next = selection
+    next.move(delta, calendar: .current, now: Date())
+    if next != selection { select(next) }
+  }
+
+  private func select(_ next: Selection) {
+    let calendar = Calendar.current
+    let isFree = (next.scale == .day || next.scale == .week)
+      && next.interval(calendar).contains(Date())
+    if purchasePrototype && !prototypeUnlocked && !isFree {
+      pendingSelection = next
+      showUnlock = true
+    } else {
+      selection = next
+    }
+  }
+
+  private var unlockSheet: some View {
+    NavigationStack {
+      ScrollView {
+        VStack(spacing: 22) {
+          Image(systemName: "calendar.badge.clock")
+            .font(.system(size: 48))
+            .foregroundStyle(.teal)
+            .accessibilityHidden(true)
+          VStack(spacing: 8) {
+            Text("Unlock your activity history").font(.title.bold())
+            Text("Explore earlier days and weeks, plus your monthly and yearly totals.")
+              .foregroundStyle(.secondary)
+          }
+          .multilineTextAlignment(.center)
+          VStack(alignment: .leading, spacing: 14) {
+            Label("Browse all previous periods", systemImage: "calendar")
+            Label("See monthly and yearly summaries", systemImage: "chart.bar")
+            Label("One-time purchase, no subscription", systemImage: "checkmark.circle")
+          }
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .padding(20)
+          .background(.background, in: RoundedRectangle(cornerRadius: 20))
+          Button {
+            prototypeUnlocked = true
+            if let pendingSelection { selection = pendingSelection }
+            showUnlock = false
+          } label: {
+            Text("Simulate unlock").frame(maxWidth: .infinity)
+          }
+          .buttonStyle(.borderedProminent)
+          .controlSize(.large)
+          .accessibilityIdentifier("simulateUnlock")
+          Text("Prototype only. No payment will be taken.")
+            .font(.footnote).foregroundStyle(.secondary)
+        }
+        .padding(24)
+        .frame(maxWidth: 500)
+        .frame(maxWidth: .infinity)
+      }
+      .background(Color(uiColor: .systemGroupedBackground))
+      .navigationTitle("Full history")
+      .navigationBarTitleDisplayMode(.inline)
+      .toolbar {
+        ToolbarItem(placement: .topBarTrailing) {
+          Button("Not now") { showUnlock = false }
+        }
+      }
+    }
+  }
 
   private func arrow(_ delta: Int) -> some View {
     Button {
@@ -203,6 +321,15 @@ struct Dashboard: View {
       WidgetCenter.shared.reloadTimelines(ofKind: Store.kind)
     }
     report = result
+    updateDetailRows()
+  }
+
+  private func updateDetailRows() {
+    guard let report else { return }
+    orderedHours = detailSort.sorted(
+      HourlyRows.visible(report.hours, hideEmpty: hideEmptyHours), date: \.id, totals: \.totals)
+    orderedRows = detailSort.sorted(
+      report.rows(selection.scale, calendar: .current), date: \.id, totals: \.totals)
   }
 
   @ViewBuilder private func content(_ data: Report) -> some View {
@@ -211,18 +338,24 @@ struct Dashboard: View {
     let average = data.average
     let miles = milesOverride ?? data.miles
     VStack(spacing: 14) {
-      metric("Steps", "shoeprints.fill", .mint, total.stepText, daily ? nil : average.stepText)
-      Button {
-        milesOverride = !miles
-        WidgetCenter.shared.reloadTimelines(ofKind: Store.kind)
-      } label: {
-        metric(
-          "Distance", "location.fill", .cyan, total.distance(miles),
-          daily ? nil : average.distance(miles))
-          .contentShape(Rectangle())
+      let layout = dynamicTypeSize.isAccessibilitySize
+        ? AnyLayout(VStackLayout(spacing: 14)) : AnyLayout(HStackLayout(spacing: 12))
+      layout {
+        metric("Steps", "shoeprints.fill", .mint, total.stepText, daily ? nil : average.stepText)
+          .accessibilityIdentifier("stepsMetric")
+        Button {
+          milesOverride = !miles
+          WidgetCenter.shared.reloadTimelines(ofKind: Store.kind)
+        } label: {
+          metric(
+            "Distance", "location.fill", .cyan, total.distance(miles),
+            daily ? nil : average.distance(miles))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("distanceMetric")
+        .accessibilityHint(miles ? "Switch to kilometres" : "Switch to miles")
       }
-      .buttonStyle(.plain)
-      .accessibilityHint(miles ? "Switch to kilometres" : "Switch to miles")
       if showRefreshTime && !total.empty {
         RefreshTimeLabel(refreshed: data.refreshed).font(.footnote)
       }
@@ -232,36 +365,46 @@ struct Dashboard: View {
         )
         .font(.footnote).foregroundStyle(.secondary)
       }
+      if showActivitySummary {
+        ActivitySummary(
+          request: ActivitySummaryRequest(
+            selection: selection, days: data.days.filter { !$0.totals.empty },
+            calendar: .current, locale: .current,
+            allowPrevious: !purchasePrototype || prototypeUnlocked),
+          refreshed: data.refreshed)
+      }
       if daily {
         let hourRanks = data.hourStepRanks
         LazyVStack(spacing: 0) {
-          ForEach(data.hours) { hour in
+          ForEach(orderedHours) { hour in
             HStack {
               HStack(spacing: 7) {
                 Text(hourLabel(hour.id, hours: data.hours))
                 if let rank = hourRanks[hour.id] {
                   Image(systemName: "trophy.fill")
                     .foregroundStyle(trophyColor(rank))
-                    .accessibilityLabel("Step ranking \(rank)")
+                    .accessibilityLabel(Text("Step ranking \(rank)"))
                 }
               }
               .frame(maxWidth: .infinity, alignment: .leading)
-              Text(hour.totals.stepText).accessibilityLabel("Steps \(hour.totals.stepText)")
+              Text(hour.totals.stepText).accessibilityLabel(
+                Text("Steps \(hour.totals.stepText)")
+              )
               Text(hour.totals.distance(miles)).frame(maxWidth: .infinity, alignment: .trailing)
             }
             .font(.subheadline.monospacedDigit()).padding(.vertical, 14)
             .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("hourlyDetailRow")
+            .accessibilityIdentifier(
+              HourlyRows.isEmpty(hour.totals) ? "emptyHourlyDetailRow" : "hourlyDetailRow")
             Divider()
           }
         }.padding(.horizontal, 16).background(.background, in: RoundedRectangle(cornerRadius: 22))
       } else {
-        let rows = data.rows(selection.scale, calendar: .current)
         let stepRanks = data.stepRanks(selection.scale, calendar: .current)
         LazyVStack(spacing: 0) {
-          ForEach(rows) { row in
+          ForEach(orderedRows) { row in
             Button {
-              selection = selection.detailSelection(for: row.id)
+              select(selection.detailSelection(for: row.id))
             } label: {
               VStack(spacing: 0) {
                 HStack {
@@ -274,11 +417,13 @@ struct Dashboard: View {
                     if let rank = stepRanks[row.id] {
                       Image(systemName: "trophy.fill")
                         .foregroundStyle(trophyColor(rank))
-                        .accessibilityLabel("Step ranking \(rank)")
+                        .accessibilityLabel(Text("Step ranking \(rank)"))
                     }
                   }
                   .frame(maxWidth: .infinity, alignment: .leading)
-                  Text(row.totals.stepText).accessibilityLabel("Steps \(row.totals.stepText)")
+                  Text(row.totals.stepText).accessibilityLabel(
+                    Text("Steps \(row.totals.stepText)")
+                  )
                   Text(row.totals.distance(miles)).frame(maxWidth: .infinity, alignment: .trailing)
                 }
                 .font(.subheadline.monospacedDigit()).padding(.vertical, 14)
@@ -315,22 +460,22 @@ struct Dashboard: View {
   private func metric(
     _ title: LocalizedStringKey, _ icon: String, _ tint: Color, _ value: String, _ average: String?
   ) -> some View {
-    VStack(alignment: .leading, spacing: 10) {
+    VStack(alignment: .center, spacing: 10) {
       Label {
         Text(title).font(.headline)
       } icon: {
         Image(systemName: icon).foregroundStyle(.black).frame(width: 34, height: 34).background(
           tint, in: Circle())
       }
-      Text(value).font(
-        .system(size: average == nil ? dailySize : summarySize, weight: .bold, design: .rounded)
-      )
-      .monospacedDigit().lineLimit(1).minimumScaleFactor(0.42)
+      Text(value)
+        .font(.system(size: metricSize, weight: .bold, design: .rounded))
+        .monospacedDigit().lineLimit(1).minimumScaleFactor(0.55)
       if let average {
-        Text("Daily average  \(average)").foregroundStyle(.secondary).font(.subheadline)
+        Text("Daily average \(average)").foregroundStyle(.secondary).font(.subheadline)
       }
     }
-    .frame(maxWidth: .infinity, alignment: .leading).padding(22)
+    .multilineTextAlignment(.center)
+    .frame(maxWidth: .infinity, alignment: .center).padding(16)
     .background(.background, in: RoundedRectangle(cornerRadius: 26))
     .accessibilityElement(children: .combine)
   }

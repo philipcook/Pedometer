@@ -5,6 +5,16 @@ enum Scale: String, CaseIterable {
   case week = "Week"
   case month = "Month"
   case year = "Year"
+
+  var localizedTitle: String {
+    switch self {
+    case .day: String(localized: "Day")
+    case .week: String(localized: "Week")
+    case .month: String(localized: "Month")
+    case .year: String(localized: "Year")
+    }
+  }
+
   var component: Calendar.Component {
     switch self {
     case .day: .day
@@ -76,7 +86,7 @@ struct Selection: Hashable {
   }
 }
 
-struct Totals: Codable, Equatable {
+struct Totals: Codable, Hashable {
   var steps: Double?
   var metres: Double?
   var complete: Bool { steps != nil && metres != nil }
@@ -95,13 +105,14 @@ struct Totals: Codable, Equatable {
   var stepText: String { steps?.rounded().formatted(.number.precision(.fractionLength(0))) ?? "—" }
   func distance(_ miles: Bool) -> String {
     guard let metres else { return "—" }
-    let number = (metres / (miles ? 1609.344 : 1000)).formatted(
-      .number.precision(.fractionLength(2)))
-    return number + (miles ? " mi" : " km")
+    let value = metres / (miles ? 1609.344 : 1000)
+    let number = value.formatted(.number.precision(.fractionLength(2)))
+    let unit = miles ? UnitLength.miles.symbol : UnitLength.kilometers.symbol
+    return "\(number) \(unit)"
   }
 }
 
-struct Day: Identifiable {
+struct Day: Identifiable, Hashable {
   let id: Date
   let totals: Totals
 }

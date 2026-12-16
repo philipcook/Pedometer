@@ -1,6 +1,10 @@
 # Footnotes
 
-Open `HealthView.xcodeproj` and select the shared HealthView scheme to build Footnotes. The app targets iPhone on iOS 17 or later. Run the scheme on a simulator with the Debug launch argument `-synthetic` for a sample dashboard without Health access. The sample path skips the shared store and is excluded from device and Release builds.
+Open `HealthView.xcodeproj` and select the shared HealthView scheme to build Footnotes. The app targets iPhone on iOS 26 or later. Run the scheme on a simulator with the Debug launch argument `-synthetic` for a sample dashboard without Health access. The sample path skips the shared store and is excluded from device and Release builds.
+
+To try the purchase journey, add the Debug launch argument `-purchase-poc` in the scheme. Today and the current week remain free; earlier periods and month and year views open a simulated unlock sheet. The unlock lasts until the app restarts, takes no payment and cannot be enabled in Release builds. Add `-synthetic` as well when using a simulator without Health data.
+
+To install and launch the prototype on a connected, trusted iPhone, run `./scripts/install-prototype-testing.sh`. It uses real Health data and the existing signing settings, builds Debug and launches with `-purchase-poc`. Set `DEVICE` (device name or UDID) or `DEVICE_ECID` to select a phone if necessary, just as with `install-release-testing.sh`. This replaces the installed Footnotes app, not a separate copy. Launch arguments apply only to that launch; rerun the script after the app is terminated to re-enter the prototype. The original installer still defaults to Release and does not launch the app unless arguments are supplied.
 
 For device installation, the app and Widgets extension need HealthKit and the same registered App Group. The project uses provisional identifiers under `com.philipcook.HealthView` and no signing team. If changing the group, update both Config/HealthView.entitlements and Shared/Store.swift.
 
@@ -10,6 +14,9 @@ For device installation, the app and Widgets extension need HealthKit and the sa
 - Shared/Activity.swift owns navigation and totals. The provisional average includes days with an available value for that metric, including zero and today so far. It excludes missing values and future days. Display rounds steps to the nearest integer and distance to two decimal places.
 - Shared/Store.swift serialises writers across processes with a file lock. A protected, backup-excluded file holds one local day's latest accepted snapshot. Widgets retain a complete pair during a partial refresh. A scheduled midnight placeholder clears old figures even if the next query is delayed. System scheduling determines actual refresh timing.
 - The daily screen and widgets show the successful refresh time, not the time of the last sample. A dash means unavailable. The app does not infer whether read access was denied from an empty query.
+- The Hide Empty Hours setting hides daily rows with no steps or distance, including unavailable readings. It is off by default and applies only to the app.
+- The sort menu orders detail rows chronologically by default or by descending step count. Missing step counts appear last; ties remain chronological.
+- The Show Activity Summary setting controls on-device summaries, enabled by default. The app generates friendly observations from the selected period and, when available, the previous period using Apple's Foundation Models. A protected, backup-excluded local cache avoids regenerating unchanged summaries. Unsupported or unavailable models show a message instead. Summaries may contain errors; they are not medical advice.
 
 ## Verification before release
 

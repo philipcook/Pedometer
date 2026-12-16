@@ -50,11 +50,16 @@ enum Health {
     #if DEBUG && targetEnvironment(simulator)
       if ProcessInfo.processInfo.arguments.contains("-synthetic") {
         return intervals.enumerated().map { index, interval in
-          Hour(
-            id: interval.start,
-            totals: Totals(
+          let emptyFixture = ProcessInfo.processInfo.arguments.contains("-synthetic-empty-hours")
+          let totals: Totals =
+            emptyFixture && index % 3 != 2
+            ? (index % 2 == 0 ? Totals() : Totals(steps: 0, metres: 0))
+            : Totals(
               steps: 250 + Double(index * 31 % 240),
-              metres: 180 + Double(index * 23 % 190)))
+              metres: 180 + Double(index * 23 % 190))
+          return Hour(
+            id: interval.start,
+            totals: totals)
         }
       }
     #endif

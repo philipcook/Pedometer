@@ -4,6 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly PROJECT_PATH="${PROJECT_PATH:-"$SCRIPT_DIR/../HealthView.xcodeproj"}"
 readonly SCHEME="${SCHEME:-$(basename "$PROJECT_PATH" | sed -E 's/\.(xcodeproj|xcworkspace)$//')}"
+readonly CONFIGURATION="${CONFIGURATION:-Release}"
 
 fail() {
     echo "Error: $*" >&2
@@ -69,7 +70,7 @@ print(available[0][0]["udid"])
 PY
 )"
 
-build_args=("$project_arg" "$PROJECT_PATH" -scheme "$SCHEME" -configuration Release
+build_args=("$project_arg" "$PROJECT_PATH" -scheme "$SCHEME" -configuration "$CONFIGURATION"
     -destination "platform=iOS,id=$device_id" -allowProvisioningUpdates)
 
 xcodebuild "${build_args[@]}" -showBuildSettings -json > "$build_settings"
@@ -92,9 +93,16 @@ print(os.path.join(settings["TARGET_BUILD_DIR"], settings["FULL_PRODUCT_NAME"]))
 PY
 )"
 
-echo "Building $SCHEME (Release) for $device_id"
+echo "Building $SCHEME ($CONFIGURATION) for $device_id"
 xcodebuild "${build_args[@]}" build
 [[ -d "$app_path" ]] || fail "Built app not found: $app_path"
 echo "Installing $app_path on $device_id"
 xcrun devicectl device install app --device "$device_id" "$app_path"
 echo "Installed. No archive or IPA was created."
+
+if [[ $# -gt 0 ]]; then
+    bundle_id="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app_path/Info.plist")"
+    echo "Launching $bundle_id with arguments: $*"
+    xcrun devicectl device process launch --device "$device_id" --terminate-existing \
+        "$bundle_id" -- "$@"
+fi
