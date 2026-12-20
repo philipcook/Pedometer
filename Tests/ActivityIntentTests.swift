@@ -25,4 +25,16 @@ final class ActivityIntentTests: XCTestCase {
     XCTAssertEqual(try totals.shortcutSteps(), 0)
     XCTAssertEqual(try totals.shortcutDistance(miles: false).value, 0)
   }
+
+  func testLockedActionsRequireTodaysRequestedMetric() throws {
+    let now = Date()
+    let today = Selection(now).interval(.current)
+    let saved = Reading(
+      period: today, started: now, refreshed: now, totals: Totals(steps: 0), miles: false)
+    XCTAssertEqual(try lockedReading(saved, for: \.steps, today: today), saved)
+    XCTAssertThrowsError(try lockedReading(nil, for: \.steps, today: today))
+    XCTAssertThrowsError(try lockedReading(saved, for: \.metres, today: today))
+    let tomorrow = Selection(today.end).interval(.current)
+    XCTAssertThrowsError(try lockedReading(saved, for: \.steps, today: tomorrow))
+  }
 }
