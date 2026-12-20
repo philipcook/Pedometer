@@ -8,6 +8,10 @@ To install and launch the prototype on a connected, trusted iPhone, run `./scrip
 
 For device installation, the app and Widgets extension need HealthKit and the same registered App Group. The project uses provisional identifiers under `com.philipcook.HealthView` and no signing team. If changing the group, update both Config/HealthView.entitlements and Shared/Store.swift.
 
+## Shortcuts
+
+Open Footnotes once to grant Health access. In Shortcuts, search for Footnotes and choose **Get Today’s Steps** for a whole number or **Get Today’s Distance** for a walking and running distance measurement. Distance uses the app’s unit and keeps full precision for calculations. Both actions require an unlocked device and report an error if the requested reading is unavailable.
+
 ## Data flow
 
 - Shared/Health.swift requests one merged cumulative sum per metric per local day. Walking and running distance is read independently in metres. Display initially uses Health's preferred distance unit with a regional fallback. Tap the Distance card to switch between km and mi. The app and widgets share the saved choice.
