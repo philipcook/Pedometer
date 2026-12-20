@@ -37,4 +37,16 @@ final class ActivityIntentTests: XCTestCase {
     let tomorrow = Selection(today.end).interval(.current)
     XCTAssertThrowsError(try lockedReading(saved, for: \.steps, today: tomorrow))
   }
+
+  func testLastRefreshUsesSavedCompletionTimeForTodayOnly() throws {
+    let today = Selection(Date()).interval(.current)
+    let refreshed = today.start.addingTimeInterval(60)
+    let saved = Reading(
+      period: today, started: today.start, refreshed: refreshed, totals: Totals(metres: 0),
+      miles: false)
+    XCTAssertEqual(try GetLastRefreshTimeIntent.refreshTime(saved, today: today), refreshed)
+    XCTAssertThrowsError(try GetLastRefreshTimeIntent.refreshTime(nil, today: today))
+    let tomorrow = Selection(today.end).interval(.current)
+    XCTAssertThrowsError(try GetLastRefreshTimeIntent.refreshTime(saved, today: tomorrow))
+  }
 }

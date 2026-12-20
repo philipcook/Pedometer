@@ -10,7 +10,11 @@ For device installation, the app and Widgets extension need HealthKit and the sa
 
 ## Shortcuts
 
-Open Footnotes once to grant Health access. In Shortcuts, search for Footnotes and choose **Get Today’s Steps** for a whole number or **Get Today’s Distance** for a walking and running distance measurement. Distance uses the app’s unit and keeps full precision for calculations. Both actions can run while locked. Because HealthKit blocks live reads while locked, anyone able to run the shortcut can retrieve the latest saved widget reading for today, which may be out of date. If the reading is missing or the phone has restarted, unlock it and refresh Footnotes first.
+Open Footnotes once to grant Health access. In Shortcuts, search for Footnotes and choose **Get Today’s Steps** for a whole number or **Get Today’s Distance** for a walking and running distance measurement. Distance uses the app’s unit and keeps full precision for calculations.
+
+**Get Last Refresh Time** returns the date and time of today’s latest saved widget reading without refreshing it. Use Format Date in Shortcuts to show just the time.
+
+All three actions can run while locked. Because HealthKit blocks live reads while locked, anyone able to run the shortcut can retrieve the latest saved widget reading for today, which may be out of date. If the reading is missing or the phone has restarted, unlock it and refresh Footnotes first.
 
 ## Data flow
 

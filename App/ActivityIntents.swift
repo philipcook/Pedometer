@@ -26,6 +26,25 @@ struct GetDistanceTodayIntent: AppIntent {
   }
 }
 
+struct GetLastRefreshTimeIntent: AppIntent {
+  static let title: LocalizedStringResource = "Get Last Refresh Time"
+  static let description = IntentDescription(
+    "Returns when today’s saved activity was last refreshed without requesting new data.")
+  static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
+
+  func perform() async throws -> some IntentResult & ReturnsValue<Date> {
+    let saved = Store.update()
+    return .result(value: try Self.refreshTime(saved, today: Selection(Date()).interval(.current)))
+  }
+
+  static func refreshTime(_ saved: Reading?, today: DateInterval) throws -> Date {
+    guard let saved, saved.period == today, !saved.totals.empty else {
+      throw ActivityIntentError.noSnapshot
+    }
+    return saved.refreshed
+  }
+}
+
 private func todayReading(for metric: KeyPath<Totals, Double?>) async throws -> Reading {
   let start = Date()
   let calendar = Calendar.current
