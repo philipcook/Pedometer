@@ -74,3 +74,8 @@ verification against Fitness. No live comparison has been performed.
   Debug can verify the exact saved association and try opt-in reminders after
   the user confirms a known rated session. Device notification timing,
   delivery while locked, and Shortcut automation are still unverified.
+
+- Workout Effort has moved into the standalone Effort app at
+  `/Users/philip/Repos/Effort`. Direct future feature development there.
+  Retain the Footnotes implementation as a reference unless explicitly
+  requested otherwise.
