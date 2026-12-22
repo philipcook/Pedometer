@@ -11,6 +11,7 @@ struct EffortReviewView: View {
   @State private var loadFailed = false
   @State private var message: String?
   @State private var selected: UUID?
+  @State private var handledRoute = -1
 
   var body: some View {
     NavigationStack {
@@ -33,19 +34,21 @@ struct EffortReviewView: View {
             filters
             sessions
           }
+          if probe && EffortReminders.available { reminderSettings }
           Button("Refresh") { Task { await refresh() } }.disabled(busy)
         }
         if !ready && loadFailed {
           Button("Retry") { Task { await prepare() } }
         }
       }
-      .navigationTitle(probe ? "Workout Effort Probe" : "Workout Effort")
+      .navigationTitle(title)
       .navigationBarTitleDisplayMode(.inline)
       .navigationDestination(item: $selected) { id in
         if let row = review.available.first(where: { $0.id == id }) {
           EffortSessionView(
             row: row, probe: probe,
             hasRatedSession: (review.available + review.dismissed).contains { $0.state == .rated },
+            confirmRating: { await confirmRating(id) },
             refresh: {
               await refresh()
               selected = nil
@@ -62,6 +65,9 @@ struct EffortReviewView: View {
       .refreshable { await refresh() }
     }
     .task { await prepare() }
+    .onChange(of: review.routeRevision) { _, _ in
+      Task { await prepare() }
+    }
     .onChange(of: phase) { _, phase in
       if phase == .active { Task { await prepare() } }
     }
@@ -91,6 +97,13 @@ struct EffortReviewView: View {
     }
   }
 
+  private var title: LocalizedStringKey {
+    #if DEBUG
+      if probe { return "Workout Effort Probe" }
+    #endif
+    return "Workout Effort"
+  }
+
   private var filters: some View {
     Section("Filters") {
       Picker("Source", selection: Binding(
@@ -117,6 +130,62 @@ struct EffortReviewView: View {
           Text("Selected Type Unavailable").tag(Optional(activity))
         }
       }
+    }
+  }
+
+  private var reminderSettings: some View {
+    Section("Debug Reminders") {
+      Toggle("Workout Effort Reminders", isOn: Binding(
+        get: { review.settings.reminderMinutes != nil },
+        set: { enabled in Task { await setReminders(enabled) } }))
+        .disabled(review.settings.confirmedWorkout == nil || busy)
+      if review.settings.reminderMinutes != nil {
+        Picker("Reminder Delay", selection: Binding(
+          get: { review.settings.reminderMinutes ?? 15 },
+          set: { minutes in update { try review.setReminders(minutes: minutes) } }
+        )) {
+          ForEach([5, 15, 30, 60], id: \.self) { minutes in
+            Text("\(minutes) min").tag(minutes)
+          }
+        }
+      }
+      if review.settings.confirmedWorkout == nil {
+        Text("Compare a rating created outside Footnotes with Fitness and confirm it from its workout details.")
+          .foregroundStyle(.secondary)
+      } else {
+        Text("Health access and sync affect which ratings are visible when a reminder is scheduled.")
+          .foregroundStyle(.secondary)
+      }
+    }
+  }
+
+  private func confirmRating(_ id: UUID) async {
+    guard await WorkoutEffortHealth.seesExternalRating(for: id) else {
+      message = String(localized: "Footnotes couldn’t verify a rating from another app for this workout.")
+      return
+    }
+    update { try review.confirmRatedWorkout(id) }
+    selected = nil
+  }
+
+  private func setReminders(_ enabled: Bool) async {
+    do {
+      if enabled {
+        guard let known = review.settings.confirmedWorkout,
+          await WorkoutEffortHealth.seesExternalRating(for: known)
+        else {
+          message = String(localized: "Confirm a rating from Fitness before turning on reminders.")
+          return
+        }
+        guard try await EffortReminders.shared.authorize() else {
+          message = String(localized: "Allow Footnotes notifications in Settings to receive reminders.")
+          return
+        }
+      }
+      try review.setReminders(minutes: enabled ? 15 : nil)
+      await EffortReminders.shared.reconcile()
+    } catch {
+      message = String(localized: "Couldn’t update Workout Effort reminders.")
     }
   }
 
@@ -232,6 +301,12 @@ struct EffortReviewView: View {
         throw CocoaError(.fileReadNoPermission)
       }
       try await review.refresh(now: Date(), calendar: .current)
+      if review.routeRevision != handledRoute {
+        handledRoute = review.routeRevision
+        selected = review.visible.first {
+          $0.id == review.requestedWorkout && $0.state == .noVisibleScore
+        }?.id
+      }
       loadFailed = false
     } catch is CancellationError {
       // Locking or closing the view can invalidate a refresh.
@@ -242,7 +317,10 @@ struct EffortReviewView: View {
   }
 
   private func update(_ operation: () throws -> Void) {
-    do { try operation() }
+    do {
+      try operation()
+      if EffortReminders.available { Task { await EffortReminders.shared.reconcile() } }
+    }
     catch { message = String(localized: "Couldn’t update workout review settings.") }
   }
 }
@@ -267,6 +345,7 @@ private struct EffortSessionView: View {
   let row: EffortRow
   let probe: Bool
   let hasRatedSession: Bool
+  let confirmRating: () async -> Void
   let refresh: () async -> Void
 
   var body: some View {
@@ -286,9 +365,12 @@ private struct EffortSessionView: View {
           Button("Refresh") { Task { await refresh() } }
         }
       }
-      #if DEBUG
+      #if DEBUG && !targetEnvironment(simulator)
         if probe {
           EffortProbeAssociation(workoutID: row.id)
+          if row.state == .rated && EffortReminders.available {
+            Button("Confirm This Rating Matches Fitness") { Task { await confirmRating() } }
+          }
           if row.state == .noVisibleScore {
             if hasRatedSession {
               EffortProbe(workoutID: row.id, didSave: refresh)

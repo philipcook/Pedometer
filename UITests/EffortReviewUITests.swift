@@ -23,6 +23,17 @@ final class EffortReviewUITests: XCTestCase {
     XCTAssertTrue(app.descendants(matching: .any)["effortWorkout"].exists)
   }
 
+  @MainActor func testProbeRoute() {
+    continueAfterFailure = false
+    let app = XCUIApplication()
+    app.launchArguments = ["-synthetic", "-effort-probe", "-AppleLanguages", "(en)"]
+    app.launch()
+    XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 10))
+    app.buttons["Settings"].tap()
+    app.buttons["Workout Effort Probe"].tap()
+    XCTAssertTrue(app.navigationBars["Workout Effort Probe"].waitForExistence(timeout: 10))
+  }
+
   @MainActor private func openReview() -> XCUIApplication {
     let app = XCUIApplication()
     app.launchArguments = ["-synthetic", "-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]

@@ -64,3 +64,13 @@ verification against Fitness. No live comparison has been performed.
 - Approved a Debug-only HealthKit write experiment on 22 December 2026.
   The user chooses the existing workout and confirms their own score.
   Release remains read-only pending verification on a physical iPhone.
+
+- On the connected iPhone, the user confirmed that the unrated Hevy sessions
+  matched Fitness, the experiment's score appeared on the original session,
+  the workout remained a single session, and Fitness showed it in Training Load.
+  The Debug probe verified the exact saved sample association after relaunch.
+  An independently rated session was unavailable for the read comparison.
+- Release uses the manual review path until read coverage is established.
+  Debug can verify the exact saved association and try opt-in reminders after
+  the user confirms a known rated session. Device notification timing,
+  delivery while locked, and Shortcut automation are still unverified.

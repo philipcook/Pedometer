@@ -55,9 +55,24 @@ struct WorkoutEffortHealth: Sendable {
     }
   #endif
 
+  static func seesExternalRating(for workoutID: UUID) async -> Bool {
+    guard let bundle = Bundle.main.bundleIdentifier,
+      let relationships = try? await queryRelationships(workoutID)
+    else { return false }
+    return relationships.contains { relationship in
+      relationship.workout.uuid == workoutID && relationship.activity == nil
+        && relationship.samples?.contains {
+          scoreTypes.contains($0.sampleType) && $0.sourceRevision.source.bundleIdentifier != bundle
+        } == true
+    }
+  }
+
+  static var workoutReadTypes: Set<HKSampleType> {
+    scoreTypes.union([HKWorkoutType.workoutType()])
+  }
+
   static func requestReadAccess() async throws {
-    try await Health.store.requestAuthorization(
-      toShare: [], read: Set<HKObjectType>(scoreTypes).union([HKWorkoutType.workoutType()]))
+    try await Health.store.requestAuthorization(toShare: [], read: Set<HKObjectType>(workoutReadTypes))
   }
 
   static func workouts(from start: Date, through end: Date) async throws -> [HKWorkout] {

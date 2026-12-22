@@ -6,6 +6,13 @@ struct EffortPreferences {
     var source: String?
     var activity: UInt?
     var dismissed: [UUID: Date] = [:]
+    var confirmedWorkout: UUID?
+    var reminderMinutes: Int?
+
+    func includes(_ row: EffortRow) -> Bool {
+      dismissed[row.id] == nil && (source == nil || source == row.sourceID)
+        && (activity == nil || activity == row.activity)
+    }
   }
 
   var settings = Settings()

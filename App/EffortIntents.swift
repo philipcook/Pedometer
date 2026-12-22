@@ -13,7 +13,7 @@ struct ReviewWorkoutsIntent: AppIntent {
     let review = EffortReview.shared
     try review.loadPreferences()
     try Self.requireOptIn(review.settings.enabled)
-    review.presented = true
+    review.open()
     return .result()
   }
 

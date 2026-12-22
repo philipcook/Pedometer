@@ -68,7 +68,21 @@ using Save. For the write experiment, choose the actual score, confirm that
 the session is unrated in Fitness, and save once. The Debug writer can
 recover an interrupted link using its protected local journal.
 
-Record relationship persistence after relaunch, matching effort in the
-original Fitness session, absence of a duplicate workout, and inclusion in
-Training Load independently. Keep personal values and screenshots out of
-test evidence. Physical checks are pending.
+After relaunch, reopen the session in the probe and look for “Saved sample
+association verified.” Check the exact rating on the original Fitness session,
+verify there is one workout, and check that the session appears in Training Load.
+Record each result independently. Keep personal values and screenshots out of
+test evidence.
+
+On the paired iPhone, the user confirmed that unrated Hevy sessions matched
+Fitness. Fitness showed the saved score on the original session, still showed
+a single workout, and included the session in Training Load. The Debug probe
+verified the exact saved sample association after relaunch. A rating created
+outside Footnotes was unavailable for the read comparison.
+
+The Debug probe also offers an opt-in reminder experiment. Confirm a known
+rating created outside Footnotes from the session's details after checking it
+in Fitness. Reminders start
+with a baseline and use 15 minutes after detection by default. iOS can deliver
+a pending alert before Footnotes observes a late sync. Device delivery and
+Shortcut automation are pending.

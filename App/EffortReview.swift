@@ -19,7 +19,15 @@ struct EffortRow: Identifiable, Equatable, Sendable {
   private var preferences: EffortPreferences
   private var rows: [EffortRow] = []
   private var generation = 0
-  var presented = false
+  enum Presentation: String, Identifiable {
+    case review, probe
+
+    var id: Self { self }
+  }
+
+  var presentation: Presentation?
+  private(set) var requestedWorkout: UUID?
+  private(set) var routeRevision = 0
 
   private let read: @Sendable (Date, Date) async throws -> [EffortRow]
 
@@ -34,15 +42,26 @@ struct EffortRow: Identifiable, Equatable, Sendable {
   var settings: EffortPreferences.Settings { preferences.settings }
   var available: [EffortRow] { rows.filter { settings.dismissed[$0.id] == nil } }
   var visible: [EffortRow] {
-    available.filter {
-      (settings.source == nil || settings.source == $0.sourceID)
-        && (settings.activity == nil || settings.activity == $0.activity)
-    }
+    rows.filter { settings.includes($0) }
   }
   var dismissed: [EffortRow] { rows.filter { settings.dismissed[$0.id] != nil } }
 
   func loadPreferences() throws { try preferences.load() }
   func enable() throws { try preferences.update { $0.enabled = true } }
+
+  func open(_ id: UUID? = nil, as presentation: Presentation = .review) {
+    requestedWorkout = id
+    routeRevision += 1
+    self.presentation = presentation
+  }
+
+  func confirmRatedWorkout(_ id: UUID) throws {
+    try preferences.update { $0.confirmedWorkout = id }
+  }
+
+  func setReminders(minutes: Int?) throws {
+    try preferences.update { $0.reminderMinutes = minutes }
+  }
 
   func disable() throws {
     try preferences.update { $0 = .init() }
@@ -90,7 +109,8 @@ struct EffortRow: Identifiable, Equatable, Sendable {
       }
       return visible
     } catch {
-      if revision == generation { rows = [] }
+      guard revision == generation else { throw CancellationError() }
+      rows = []
       throw error
     }
   }
