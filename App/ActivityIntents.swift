@@ -1,6 +1,7 @@
 import AppIntents
 import Foundation
 import UIKit
+import WidgetKit
 
 struct GetStepsTodayIntent: AppIntent {
   static let title: LocalizedStringResource = "Get Today’s Steps"
@@ -45,19 +46,60 @@ struct GetLastRefreshTimeIntent: AppIntent {
   }
 }
 
-private func todayReading(for metric: KeyPath<Totals, Double?>) async throws -> Reading {
+struct RefreshActivityIntent: AppIntent {
+  static let title: LocalizedStringResource = "Refresh Activity"
+  static let description = IntentDescription(
+    "Refreshes today’s steps and distance from Health, requests a widget update and returns the refresh time. Requires an unlocked iPhone.")
+  static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
+
+  func perform() async throws -> some IntentResult & ReturnsValue<Date> {
+    guard await UIApplication.shared.isProtectedDataAvailable else {
+      throw ActivityIntentError.locked
+    }
+    let live = try await liveReading()
+    guard await UIApplication.shared.isProtectedDataAvailable else {
+      throw ActivityIntentError.locked
+    }
+    #if DEBUG && targetEnvironment(simulator)
+      if ProcessInfo.processInfo.arguments.contains("-synthetic") {
+        return .result(value: live.refreshed)
+      }
+    #endif
+    let refreshed = try Self.save(live) { reading in
+      _ = Store.update(reading)
+      // Store can return an in-memory fallback if persistence failed.
+      return Store.update()
+    }
+    WidgetCenter.shared.reloadTimelines(ofKind: Store.kind)
+    return .result(value: refreshed)
+  }
+
+  static func save(_ live: Reading, persist: (Reading) -> Reading?) throws -> Date {
+    guard live.totals.complete else { throw ActivityIntentError.incomplete }
+    guard let saved = persist(live), saved.period == live.period,
+      saved.started >= live.started, saved.totals.complete
+    else { throw ActivityIntentError.saveFailed }
+    return saved.refreshed
+  }
+}
+
+private func liveReading() async throws -> Reading {
   let start = Date()
   let calendar = Calendar.current
   let selection = Selection(start)
   let period = selection.interval(calendar)
+  let report = await Health.report(selection, calendar: calendar, includeHourly: false)
+  guard period == Selection(Date()).interval(.current) else {
+    throw ActivityIntentError.dayChanged
+  }
+  return Reading(
+    period: period, started: start, refreshed: report.refreshed,
+    totals: report.totals, miles: report.miles)
+}
+
+private func todayReading(for metric: KeyPath<Totals, Double?>) async throws -> Reading {
   if await UIApplication.shared.isProtectedDataAvailable {
-    let report = await Health.report(selection, calendar: calendar, includeHourly: false)
-    guard period == Selection(Date()).interval(.current) else {
-      throw ActivityIntentError.dayChanged
-    }
-    let live = Reading(
-      period: period, started: start, refreshed: report.refreshed,
-      totals: report.totals, miles: report.miles)
+    let live = try await liveReading()
     // Keep missing live values distinct from a locked database.
     let stillAvailable = await UIApplication.shared.isProtectedDataAvailable
     if live.totals[keyPath: metric] != nil || stillAvailable {
@@ -94,10 +136,13 @@ extension Totals {
 }
 
 private enum ActivityIntentError: Error, CustomLocalizedStringResourceConvertible {
-  case steps, distance, dayChanged, noSnapshot
+  case steps, distance, dayChanged, noSnapshot, locked, incomplete, saveFailed
 
   var localizedStringResource: LocalizedStringResource {
     switch self {
+    case .locked: "Unlock your iPhone and run Refresh Activity again."
+    case .incomplete: "Couldn’t refresh both steps and distance. Check Health access in Footnotes."
+    case .saveFailed: "Couldn’t save today’s activity. Run Refresh Activity again."
     case .noSnapshot: "No reading saved for today. Unlock your iPhone and refresh Footnotes."
     case .steps: "Today’s steps are unavailable. Check Health access in Footnotes."
     case .distance: "Today’s distance is unavailable. Check Health access in Footnotes."

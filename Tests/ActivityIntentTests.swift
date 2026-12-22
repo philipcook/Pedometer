@@ -1,3 +1,4 @@
+import AppIntents
 import XCTest
 
 @testable import HealthView
@@ -48,5 +49,32 @@ final class ActivityIntentTests: XCTestCase {
     XCTAssertThrowsError(try GetLastRefreshTimeIntent.refreshTime(nil, today: today))
     let tomorrow = Selection(today.end).interval(.current)
     XCTAssertThrowsError(try GetLastRefreshTimeIntent.refreshTime(saved, today: tomorrow))
+  }
+
+  func testRefreshRequiresLocalUnlockAndSavesMeasuredZero() throws {
+    XCTAssertEqual(RefreshActivityIntent.authenticationPolicy, .requiresLocalDeviceAuthentication)
+    let today = Selection(Date()).interval(.current)
+    let live = Reading(
+      period: today, started: today.start, refreshed: today.start.addingTimeInterval(30),
+      totals: Totals(steps: 0, metres: 0), miles: false)
+    XCTAssertEqual(try RefreshActivityIntent.save(live) { $0 }, live.refreshed)
+    XCTAssertThrowsError(try RefreshActivityIntent.save(live) { _ in nil })
+    let old = Reading(
+      period: today, started: today.start.addingTimeInterval(-1), refreshed: today.start,
+      totals: live.totals, miles: false)
+    XCTAssertThrowsError(try RefreshActivityIntent.save(live) { _ in old })
+  }
+
+  func testIncompleteRefreshLeavesSnapshotAlone() {
+    let now = Date()
+    for totals in [Totals(), Totals(steps: 1), Totals(metres: 1)] {
+      let live = Reading(
+        period: Selection(now).interval(.current), started: now, refreshed: now,
+        totals: totals, miles: false)
+      XCTAssertThrowsError(try RefreshActivityIntent.save(live) { _ in
+        XCTFail("An incomplete refresh should not write to the shared store")
+        return nil
+      })
+    }
   }
 }

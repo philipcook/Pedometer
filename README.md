@@ -14,7 +14,9 @@ Open Footnotes once to grant Health access. In Shortcuts, search for Footnotes a
 
 **Get Last Refresh Time** returns the date and time of today’s latest saved widget reading without refreshing it. Use Format Date in Shortcuts to show just the time.
 
-All three actions can run while locked. Because HealthKit blocks live reads while locked, anyone able to run the shortcut can retrieve the latest saved widget reading for today, which may be out of date. If the reading is missing or the phone has restarted, unlock it and refresh Footnotes first.
+These three actions can run while locked. Because HealthKit blocks live reads while locked, anyone able to run the shortcut can retrieve the latest saved widget reading for today, which may be out of date. If the reading is missing or the phone has restarted, unlock it and refresh Footnotes first.
+
+Add **Refresh Activity** before the steps or distance actions to require a live refresh. Shortcuts asks you to unlock your iPhone if needed. The action reads both totals from Health, saves them together, requests a widget update and returns the saved refresh date and time. If either total is unavailable or the new reading cannot be saved, the action reports an error. It cannot force Apple Watch to sync or control when iOS redraws the widget.
 
 ## Data flow
 
