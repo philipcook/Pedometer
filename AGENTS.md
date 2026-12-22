@@ -53,3 +53,10 @@ Commit often, once per coherent change, unless the user says otherwise.
 Stage only task-related files or hunks, preserve other staged and unstaged work,
 and review the exact staged diff. Use a concise imperative subject. Push only
 when explicitly requested.
+
+## Workout Effort experiment
+
+- Workout review is an optional, app-only HealthKit reader. The approved
+  write exception is a Debug-only experiment for a single explicitly
+  confirmed manual effort score on an existing workout. Release must remain
+  read-only until the physical Fitness verification gates in the plan pass.

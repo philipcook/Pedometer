@@ -23,6 +23,8 @@ struct Dashboard: View {
   @State private var prototypeUnlocked = false
   @State private var pendingSelection: Selection?
   @State private var showUnlock = false
+  @State private var effortReview = EffortReview.shared
+  @State private var effortProbe = false
   private enum Access { case checking, setup, ready, unavailable }
 
   private var purchasePrototype: Bool {
@@ -103,6 +105,16 @@ struct Dashboard: View {
             Toggle("Show Refresh Time", isOn: $showRefreshTime)
             Toggle("Hide Empty Hours", isOn: $hideEmptyHours)
             Toggle("Show Activity Summary", isOn: $showActivitySummary)
+            Button("Workout Effort", systemImage: "figure.strengthtraining.traditional") {
+              effortProbe = false
+              effortReview.presented = true
+            }
+            #if DEBUG && !targetEnvironment(simulator)
+              Button("Workout Effort Probe", systemImage: "stethoscope") {
+                effortProbe = true
+                effortReview.presented = true
+              }
+            #endif
           } label: {
             Label("Settings", systemImage: "gearshape")
           }
@@ -121,6 +133,15 @@ struct Dashboard: View {
       }
     }
     .tint(.teal)
+    .sheet(isPresented: Binding(
+      get: { effortReview.presented },
+      set: {
+        effortReview.presented = $0
+        if !$0 { effortProbe = false }
+      }
+    )) {
+      EffortReviewView(review: effortReview, probe: effortProbe)
+    }
     .sheet(isPresented: $showUnlock, onDismiss: { pendingSelection = nil }) {
       unlockSheet
     }

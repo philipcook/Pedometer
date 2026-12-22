@@ -58,3 +58,9 @@ Confirm which Health distance measure corresponds to the Fitness display.
 Walking + Running Distance is a candidate. The handling of multiple sources,
 rounding and the calculation of daily averages still need
 verification against Fitness. No live comparison has been performed.
+
+## Workout Effort
+
+- Approved a Debug-only HealthKit write experiment on 22 December 2026.
+  The user chooses the existing workout and confirms their own score.
+  Release remains read-only pending verification on a physical iPhone.

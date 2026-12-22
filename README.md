@@ -40,3 +40,35 @@ On a physical iPhone with a paired Watch, compare the following after sync with 
 4. Check VoiceOver order, larger text, Reduce Motion, regional dates and number formatting. Swipe rapidly across periods and confirm late results never replace the visible selection.
 
 Physical validation and Fitness parity are pending. Resolve discrepancies before release.
+
+## Workout Effort
+
+Open Footnotes → Settings → Workout Effort and enable review to request
+workout and effort read access. The list covers workouts that ended in the
+last seven local calendar days, including today. Filter by Health source or
+workout type. Swipe a session to dismiss it and use Dismissed Workouts to
+restore it. Both actions apply only in Footnotes.
+
+Recently Rated shows sessions whose workout-level effort Health made visible.
+If you expected a workout or rating, check Health access and sync. To review
+or add effort, find the original session by date and start time in Fitness →
+Sessions, then return to Footnotes and refresh.
+
+The **Review Unrated Workouts** Shortcut opens the same review list after
+device authentication and prior opt-in. Targeted notifications and automated
+missing-effort results depend on physical verification of Health read
+visibility.
+
+### Physical iPhone experiment
+
+Install the signed Debug build and open Settings → Workout Effort Probe on
+the iPhone. Compare one
+known rated session and one known unrated Hevy session with Fitness before
+using Save. For the write experiment, choose the actual score, confirm that
+the session is unrated in Fitness, and save once. The Debug writer can
+recover an interrupted link using its protected local journal.
+
+Record relationship persistence after relaunch, matching effort in the
+original Fitness session, absence of a duplicate workout, and inclusion in
+Training Load independently. Keep personal values and screenshots out of
+test evidence. Physical checks are pending.
