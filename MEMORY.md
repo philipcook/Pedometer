@@ -61,21 +61,6 @@ verification against Fitness. No live comparison has been performed.
 
 ## Workout Effort
 
-- Approved a Debug-only HealthKit write experiment on 22 December 2026.
-  The user chooses the existing workout and confirms their own score.
-  Release remains read-only pending verification on a physical iPhone.
-
-- On the connected iPhone, the user confirmed that the unrated Hevy sessions
-  matched Fitness, the experiment's score appeared on the original session,
-  the workout remained a single session, and Fitness showed it in Training Load.
-  The Debug probe verified the exact saved sample association after relaunch.
-  An independently rated session was unavailable for the read comparison.
-- Release uses the manual review path until read coverage is established.
-  Debug can verify the exact saved association and try opt-in reminders after
-  the user confirms a known rated session. Device notification timing,
-  delivery while locked, and Shortcut automation are still unverified.
-
-- Workout Effort has moved into the standalone Effort app at
-  `/Users/philip/Repos/Effort`. Direct future feature development there.
-  Retain the Footnotes implementation as a reference unless explicitly
-  requested otherwise.
+- Direct future workout rating development to the standalone app at
+  `/Users/philip/Repos/Effort`. Footnotes’ former implementation is available
+  for reference in commits `67977b7` and `a093f9d`.

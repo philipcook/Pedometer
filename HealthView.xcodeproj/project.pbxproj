@@ -346,7 +346,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/HealthView.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Footnotes;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Footnotes reads your steps and walking and running distance to show totals in the app and widgets. If you enable Workout Effort, it also reads workouts and manual and estimated effort scores.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Footnotes reads your steps and walking and running distance to show totals in the app and widgets.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -512,8 +512,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/HealthView.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Footnotes;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Footnotes reads your steps and walking and running distance to show totals in the app and widgets. If you enable Workout Effort, it also reads workouts and manual and estimated effort scores.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "The Debug Workout Effort experiment saves a rating only after you confirm it.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Footnotes reads your steps and walking and running distance to show totals in the app and widgets.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;

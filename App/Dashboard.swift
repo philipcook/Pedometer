@@ -23,19 +23,7 @@ struct Dashboard: View {
   @State private var prototypeUnlocked = false
   @State private var pendingSelection: Selection?
   @State private var showUnlock = false
-  @State private var effortReview = EffortReview.shared
   private enum Access { case checking, setup, ready, unavailable }
-
-  #if DEBUG
-    private var showsEffortProbe: Bool {
-      #if targetEnvironment(simulator)
-        let arguments = ProcessInfo.processInfo.arguments
-        return arguments.contains("-synthetic") && arguments.contains("-effort-probe")
-      #else
-        return true
-      #endif
-    }
-  #endif
 
   private var purchasePrototype: Bool {
     #if DEBUG
@@ -60,7 +48,6 @@ struct Dashboard: View {
   }
 
   var body: some View {
-    @Bindable var effort = effortReview
     NavigationStack {
       VStack(spacing: 18) {
         Picker("Period", selection: scaleSelection) {
@@ -116,16 +103,6 @@ struct Dashboard: View {
             Toggle("Show Refresh Time", isOn: $showRefreshTime)
             Toggle("Hide Empty Hours", isOn: $hideEmptyHours)
             Toggle("Show Activity Summary", isOn: $showActivitySummary)
-            Button("Workout Effort", systemImage: "figure.strengthtraining.traditional") {
-              effort.open()
-            }
-            #if DEBUG
-              if showsEffortProbe {
-                Button("Workout Effort Probe", systemImage: "stethoscope") {
-                  effort.open(as: .probe)
-                }
-              }
-            #endif
           } label: {
             Label("Settings", systemImage: "gearshape")
           }
@@ -144,9 +121,6 @@ struct Dashboard: View {
       }
     }
     .tint(.teal)
-    .sheet(item: $effort.presentation) { presentation in
-      EffortReviewView(review: effort, probe: presentation == .probe)
-    }
     .sheet(isPresented: $showUnlock, onDismiss: { pendingSelection = nil }) {
       unlockSheet
     }
@@ -165,17 +139,12 @@ struct Dashboard: View {
     }
     .onChange(of: detailSort) { updateDetailRows() }
     .onChange(of: hideEmptyHours) { updateDetailRows() }
-    .onChange(of: phase) {
-      guard phase == .active else { return }
-      refreshClock()
-      if EffortReminders.available { Task { await EffortReminders.shared.resume() } }
-    }
+    .onChange(of: phase) { if phase == .active { refreshClock() } }
     .onReceive(
       NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)
     ) { _ in refreshClock() }
     .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)) { _ in
       refreshClock()
-      if EffortReminders.available { Task { await EffortReminders.shared.reconcile() } }
     }
     .task(id: generation) {
       await load()
